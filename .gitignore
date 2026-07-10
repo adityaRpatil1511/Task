@@ -1,0 +1,31 @@
+# Dependency folders
+node_modules/
+jspm_packages/
+
+# Build outputs
+dist/
+build/
+bin/
+obj/
+out/
+
+# Environment files
+.env
+.env*.local
+
+# Logs and databases
+*.log
+*.sqlite
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDEs and OS files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

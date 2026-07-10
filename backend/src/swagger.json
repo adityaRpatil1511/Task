@@ -1,0 +1,214 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Employee Task Management System API",
+    "version": "1.0.0",
+    "description": "Enterprise-ready REST API for authentication, employee controls, task lifecycles, and reporting."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/api",
+      "description": "Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "password", "confirmPassword", "role"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" },
+                  "confirmPassword": { "type": "string" },
+                  "role": { "type": "string", "enum": ["ADMIN", "EMPLOYEE"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Successfully registered" },
+          "400": { "description": "Validation failure" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Log in and obtain tokens",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Success" },
+          "401": { "description": "Unauthorized credentials" }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Log out from the session",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Get details of currently authenticated user",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/employees": {
+      "get": {
+        "summary": "List employees (Admin only)",
+        "parameters": [
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "department", "in": "query", "schema": { "type": "string" } },
+          { "name": "designation", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      },
+      "post": {
+        "summary": "Create user/employee (Admin only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "role"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "role": { "type": "string", "enum": ["ADMIN", "EMPLOYEE"] },
+                  "department": { "type": "string" },
+                  "designation": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Success" }
+        }
+      }
+    },
+    "/tasks": {
+      "get": {
+        "summary": "List tasks (Admins see all, Employees see their own)",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      },
+      "post": {
+        "summary": "Create a task (Admin only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "description", "priority", "startDate", "dueDate"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+                  "startDate": { "type": "string", "format": "date-time" },
+                  "dueDate": { "type": "string", "format": "date-time" },
+                  "assignedUserId": { "type": "string" },
+                  "attachments": { "type": "array", "items": { "type": "string", "format": "binary" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" }
+        }
+      }
+    },
+    "/reports/completed": {
+      "get": {
+        "summary": "Get list of completed tasks (Admin only)",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/reports/pending": {
+      "get": {
+        "summary": "Get list of pending / overdue tasks (Admin only)",
+        "responses": {
+          "200": { "description": "Success" }
+        }
+      }
+    },
+    "/reports/export/csv": {
+      "get": {
+        "summary": "Export tasks report in CSV format (Admin only)",
+        "responses": {
+          "200": { "description": "CSV stream response" }
+        }
+      }
+    },
+    "/reports/export/excel": {
+      "get": {
+        "summary": "Export tasks report in Excel format (Admin only)",
+        "responses": {
+          "200": { "description": "Excel file buffer response" }
+        }
+      }
+    }
+  }
+}

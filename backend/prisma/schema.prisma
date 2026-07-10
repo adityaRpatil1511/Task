@@ -1,0 +1,78 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Role {
+  id    String @id @default(uuid())
+  name  String @unique // "ADMIN" or "EMPLOYEE"
+  users User[]
+}
+
+model User {
+  id           String         @id @default(uuid())
+  name         String
+  email        String         @unique
+  password     String
+  department   String?
+  designation  String?
+  status       String         @default("ACTIVE") // "ACTIVE", "INACTIVE"
+  refreshToken String?        @db.Text
+  roleId       String
+  role         Role           @relation(fields: [roleId], references: [id])
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  tasks        Task[]         @relation("AssignedTasks")
+  notifications Notification[]
+
+  @@index([email])
+  @@index([roleId])
+}
+
+model Task {
+  id             String       @id @default(uuid())
+  title          String
+  description    String       @db.Text
+  priority       String       @default("MEDIUM") // "LOW", "MEDIUM", "HIGH", "URGENT"
+  status         String       @default("PENDING") // "PENDING", "IN_PROGRESS", "COMPLETED", "OVERDUE"
+  startDate      DateTime
+  dueDate        DateTime
+  assignedUserId String?
+  assignedUser   User?        @relation("AssignedTasks", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  attachments    Attachment[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([assignedUserId])
+  @@index([status])
+}
+
+model Attachment {
+  id        String   @id @default(uuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  fileName  String
+  filePath  String
+  fileType  String
+  fileSize  Int
+  createdAt DateTime @default(now())
+
+  @@index([taskId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   // "TASK_ASSIGNED", "TASK_DUE_TOMORROW", "TASK_COMPLETED"
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}

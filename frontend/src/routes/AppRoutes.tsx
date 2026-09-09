@@ -1,12 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { AuthLayout } from '../layouts/AuthLayout';
 import { DashboardLayout } from '../layouts/DashboardLayout';
-import { ProtectedRoute } from './ProtectedRoute';
-
-// Import Pages (which we will build next)
-import { Login } from '../pages/Login';
-import { Register } from '../pages/Register';
 import { Dashboard } from '../pages/Dashboard';
 import { Tasks } from '../pages/Tasks';
 import { Employees } from '../pages/Employees';
@@ -16,43 +10,21 @@ import { NotFound } from '../pages/NotFound';
 export const AppRoutes: React.FC = () => {
   return (
     <Routes>
-      {/* Auth Routes */}
-      <Route element={<AuthLayout />}>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Route>
+      {/* Direct redirects for auth paths */}
+      <Route path="/login" element={<Navigate to="/" replace />} />
+      <Route path="/register" element={<Navigate to="/" replace />} />
 
-      {/* Main Dashboard Pages (Protected) */}
-      <Route
-        element={
-          <ProtectedRoute>
-            <DashboardLayout />
-          </ProtectedRoute>
-        }
-      >
+      {/* Main Dashboard Pages */}
+      <Route element={<DashboardLayout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/tasks" element={<Tasks />} />
-        <Route
-          path="/employees"
-          element={
-            <ProtectedRoute requireAdmin>
-              <Employees />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/reports"
-          element={
-            <ProtectedRoute requireAdmin>
-              <Reports />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/employees" element={<Employees />} />
+        <Route path="/reports" element={<Reports />} />
       </Route>
 
       {/* Fallbacks */}
       <Route path="/404" element={<NotFound />} />
-      <Route path="*" element={<Navigate to="/404" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };

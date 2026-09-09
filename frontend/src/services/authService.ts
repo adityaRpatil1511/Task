@@ -1,4 +1,4 @@
-import api, { clearTokens } from './api';
+import api, { clearTokens, getTokens } from './api';
 import { AppDispatch } from '../app/store';
 import {
   authStart,
@@ -55,6 +55,11 @@ export const logout = () => async (dispatch: AppDispatch) => {
 };
 
 export const checkAuthStatus = () => async (dispatch: AppDispatch) => {
+  const { accessToken, refreshToken } = getTokens();
+  if (!accessToken && !refreshToken) {
+    dispatch(initializeAuth(null));
+    return;
+  }
   try {
     const response = await api.get('/auth/me');
     const user = response.data.data;

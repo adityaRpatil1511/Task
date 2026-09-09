@@ -21,7 +21,7 @@ export class NotificationsController {
         return res.status(401).json({ success: false, message: 'Unauthorized' });
       }
       const result = await notificationService.markAsRead(id, req.user.id);
-      return res.status(200).json({ success: true, ...result });
+      return res.status(200).json(result);
     } catch (error: any) {
       next(error);
     }
@@ -33,7 +33,7 @@ export class NotificationsController {
         return res.status(401).json({ success: false, message: 'Unauthorized' });
       }
       const result = await notificationService.markAllAsRead(req.user.id);
-      return res.status(200).json({ success: true, ...result });
+      return res.status(200).json(result);
     } catch (error: any) {
       next(error);
     }
@@ -58,7 +58,7 @@ export class NotificationsController {
         return res.status(401).json({ success: false, message: 'Unauthorized' });
       }
       const result = await notificationService.deleteNotification(id, req.user.id);
-      return res.status(200).json({ success: true, ...result });
+      return res.status(200).json(result);
     } catch (error: any) {
       next(error);
     }

@@ -3,7 +3,7 @@ import { userRepository } from '../repositories/userRepository';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/token';
 
 export class AuthService {
-  async register(data: { name: string; email: string; passwordConfirm?: string; password: string; role: string; department?: string; designation?: string }) {
+  async register(data: { name: string; email: string; passwordConfirm?: string; confirmPassword?: string; password: string; role: string; department?: string; designation?: string }) {
     const existingUser = await userRepository.findByEmail(data.email);
     if (existingUser) {
       throw new Error('Email is already registered');

@@ -236,7 +236,7 @@ export class ReportService {
       column.width = Math.min(Math.max(maxLen + 4, 12), 40); // bounds between 12 and 40 chars
     });
 
-    return (await workbook.xlsx.writeBuffer()) as Buffer;
+    return Buffer.from(await workbook.xlsx.writeBuffer());
   }
 }
 export const reportService = new ReportService();

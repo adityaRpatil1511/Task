@@ -9,7 +9,10 @@ import {
   createEmployeeSuccess,
   updateEmployeeSuccess,
   deleteEmployeeSuccess,
+  clearEmployeeDetail,
 } from '../redux/slices/employeeSlice';
+
+export { clearEmployeeDetail };
 
 export const getEmployees = (params: any) => async (dispatch: AppDispatch) => {
   try {

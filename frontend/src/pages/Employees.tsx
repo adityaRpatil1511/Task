@@ -7,7 +7,6 @@ import {
   updateEmployee,
   deleteEmployee,
   getEmployeeById,
-  clearEmployeeDetail,
 } from '../services/employeeService';
 import { Table, Column } from '../components/Table';
 import { Button } from '../components/Button';
@@ -22,14 +21,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import toast from 'react-hot-toast';
 import {
-  PlusIcon,
   TrashIcon,
   PencilIcon,
   MagnifyingGlassIcon,
   UserPlusIcon,
 } from '@heroicons/react/24/outline';
 
-const employeeFormSchema = z.zod({
+const employeeFormSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().min(1, 'Email is required').email('Invalid email address'),
   role: z.enum(['ADMIN', 'EMPLOYEE']),

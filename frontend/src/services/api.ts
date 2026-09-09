@@ -100,7 +100,7 @@ api.interceptors.response.use(
           { withCredentials: true }
         );
 
-        const { accessToken: newAccessToken, refreshToken: newRefreshToken, user } = response.data.data;
+        const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data.data;
         const remember = localStorage.getItem('rememberMe') === 'true';
 
         setTokens(newAccessToken, newRefreshToken, remember);

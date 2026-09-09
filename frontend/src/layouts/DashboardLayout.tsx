@@ -81,7 +81,7 @@ export const DashboardLayout: React.FC = () => {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate('/');
   };
 
   const navItems = [
@@ -138,10 +138,10 @@ export const DashboardLayout: React.FC = () => {
             <UserCircleIcon className="w-9 h-9 text-slate-400 dark:text-slate-500 flex-shrink-0" />
             <div className="flex flex-col overflow-hidden">
               <span className="text-sm font-bold truncate text-slate-800 dark:text-slate-100">
-                {user?.name}
+                {user?.name || 'Admin User'}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 capitalize">
-                {user?.role.toLowerCase()}
+                {user?.role ? user.role.toLowerCase() : 'admin'}
               </span>
             </div>
           </div>
@@ -209,9 +209,9 @@ export const DashboardLayout: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <UserCircleIcon className="w-9 h-9 text-slate-400" />
                   <div className="flex flex-col">
-                    <span className="text-sm font-bold truncate">{user?.name}</span>
+                    <span className="text-sm font-bold truncate">{user?.name || 'Admin User'}</span>
                     <span className="text-xs text-slate-400 capitalize">
-                      {user?.role.toLowerCase()}
+                      {user?.role ? user.role.toLowerCase() : 'admin'}
                     </span>
                   </div>
                 </div>
@@ -363,7 +363,7 @@ export const DashboardLayout: React.FC = () => {
               >
                 <UserCircleIcon className="w-6 h-6 text-slate-400 dark:text-slate-500" />
                 <span className="hidden sm:block text-sm font-semibold truncate max-w-[100px]">
-                  {user?.name.split(' ')[0]}
+                  {user?.name ? user.name.split(' ')[0] : 'Admin'}
                 </span>
               </button>
 
@@ -378,7 +378,7 @@ export const DashboardLayout: React.FC = () => {
                   >
                     <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
                       <p className="text-xs text-slate-400 dark:text-slate-500">Logged in as</p>
-                      <p className="text-sm font-bold truncate">{user?.email}</p>
+                      <p className="text-sm font-bold truncate">{user?.email || 'admin@taskmanager.com'}</p>
                     </div>
                     <div className="py-1">
                       <button

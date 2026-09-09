@@ -10,7 +10,7 @@ import { Alert } from '../components/Alert';
 import { EnvelopeIcon, LockClosedIcon, EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 import toast from 'react-hot-toast';
 
-const loginSchema = z.zod({
+const loginSchema = z.object({
   email: z.string().min(1, 'Email is required').email('Invalid email address'),
   password: z.string().min(1, 'Password is required'),
 });
@@ -119,6 +119,3 @@ export const Login: React.FC = () => {
     </div>
   );
 };
-import * as zNamespace from 'zod';
-// Avoid namespace issues
-const z = zNamespace;

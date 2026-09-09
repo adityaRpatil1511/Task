@@ -10,7 +10,10 @@ import {
   updateTaskSuccess,
   deleteTaskSuccess,
   deleteAttachmentSuccess,
+  clearTaskDetail,
 } from '../redux/slices/taskSlice';
+
+export { clearTaskDetail };
 
 export const getTasks = (params: any) => async (dispatch: AppDispatch) => {
   try {

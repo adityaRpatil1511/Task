@@ -6,7 +6,6 @@ import {
   getTaskById,
   createTask,
   updateTask,
-  updateTaskStatus,
   deleteTask,
   deleteAttachment,
   clearTaskDetail,
@@ -35,7 +34,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 
-const taskFormSchema = z.zod({
+const taskFormSchema = z.object({
   title: z.string().min(1, 'Title is required').max(100, 'Title cannot exceed 100 characters'),
   description: z.string().min(1, 'Description is required'),
   priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT']),

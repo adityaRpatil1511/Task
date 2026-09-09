@@ -41,7 +41,7 @@ export const getEmployeeReport = () => async (dispatch: AppDispatch) => {
   }
 };
 
-export const exportReportCSV = (type: string) => async (dispatch: AppDispatch) => {
+export const exportReportCSV = (type: string) => async (_dispatch: AppDispatch) => {
   try {
     const response = await api.get('/reports/export/csv', {
       params: { type },
@@ -62,7 +62,7 @@ export const exportReportCSV = (type: string) => async (dispatch: AppDispatch) =
   }
 };
 
-export const exportReportExcel = (type: string) => async (dispatch: AppDispatch) => {
+export const exportReportExcel = (type: string) => async (_dispatch: AppDispatch) => {
   try {
     const response = await api.get('/reports/export/excel', {
       params: { type },

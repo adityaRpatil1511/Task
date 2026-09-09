@@ -10,7 +10,6 @@ import {
 } from '../services/reportService';
 import { Table, Column } from '../components/Table';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
 import { Alert } from '../components/Alert';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';

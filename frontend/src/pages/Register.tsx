@@ -11,7 +11,7 @@ import { Alert } from '../components/Alert';
 import { EnvelopeIcon, LockClosedIcon, UserIcon } from '@heroicons/react/24/outline';
 import toast from 'react-hot-toast';
 
-const registerSchema = z.zod({
+const registerSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().min(1, 'Email is required').email('Invalid email address'),
   password: z
@@ -171,5 +171,3 @@ export const Register: React.FC = () => {
     </div>
   );
 };
-import * as zNamespace from 'zod';
-const z = zNamespace;
